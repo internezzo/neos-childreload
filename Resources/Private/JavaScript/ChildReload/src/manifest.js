@@ -1,22 +1,6 @@
 import manifest from '@neos-project/neos-ui-extensibility';
 import {selectors} from '@neos-project/neos-ui-redux-store';
 
-// Taken from here, as it's not exposed: '@neos-project/neos-ui-redux-store/src/CR/Nodes/helpers';
-const parentNodeContextPath = contextPath => {
-    if (typeof contextPath !== 'string') {
-        return null;
-    }
-
-    const [path, context] = contextPath.split('@');
-
-    if (path.length === 0) {
-        // we are at top level; so there is no parent anymore!
-        return false;
-    }
-
-    return `${path.substring(0, path.lastIndexOf('/'))}@${context}`;
-};
-
 manifest('Internezzo.ChildReload:ChildReload', {}, globalRegistry => {
     const serverFeedbackHandlers = globalRegistry.get('serverFeedbackHandlers');
     const nodeTypesRegistry = globalRegistry.get('@neos-project/neos-ui-contentrepository');
@@ -45,7 +29,7 @@ manifest('Internezzo.ChildReload:ChildReload', {}, globalRegistry => {
             if (isDocument) {
                 break;
             }
-            currentNodeContextPath = parentNodeContextPath(currentNodeContextPath);
+            currentNodeContextPath = node.parent;
         }
     };
 
